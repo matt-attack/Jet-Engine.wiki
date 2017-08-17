@@ -23,7 +23,26 @@ But before you can load a shader, you will need to either have one or create one
 
 # Using Shaders
 
-Todo
+Once a shader is loaded it is ready to be used for rendering. 
+
+One feature commonly used of shaders is the ability to set per draw variables stored inside of buffers called ConstantBuffers. Shaders automatically recognize a few of these by name and these can be accessed in the shader.buffers struct. 
+
+* Matrices
+* WVP
+* Shadow
+* Lighting
+* Skinning
+
+Other buffers are placed inside the shader.cbuffers std::map. You can access these by their names.
+
+Once you have the buffers you can set the values inside of them before you draw something with them.
+
+An example of this is as follows:
+
+```
+code here
+```
+
 
 # Creating Shaders
 
