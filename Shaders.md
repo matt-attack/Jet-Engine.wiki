@@ -36,15 +36,34 @@ Shaders automatically recognize a few of these by name and these can be accessed
 * Lighting
 * Skinning
 
-Other buffers are placed inside the shader.cbuffers std::map. You can access these by their names.
-
+Other buffers are placed inside the shader.cbuffers std::map. You can access these by their names like so:
+```
+    CShader* shader;//pretend that it is loaded
+    CBuffer& buf = shader->cbuffers["name"];
+```
 Once you have the buffers you can set the values inside of them before you draw something with them.
 
 An example of this is as follows:
 
 ```
-code here
+/* This is the format of the constant buffer inside the shader code
+cbuffer cData
+{	
+	float4 origin;
+	float radius;
+};
+*/
+struct constants
+{
+	Vec4 origin;
+	float radius;
+} cons;
+cons.radius = 5;
+cons.origin = Vec4(0, 0, 0, 0);
+shader->cbuffers["cData"].UploadAndSet(&cons, sizeof(cons));
 ```
+
+When you set them be sure the struct that you load the variables into matches that inside the shader.
 
 
 # Writing Shaders
