@@ -1,0 +1,1 @@
+Materials bring together shaders and the various render settings that are used to correctly render an object. They are used primarily for objects rendered with the Renderer system, but can be used outside of it carefully.
