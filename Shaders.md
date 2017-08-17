@@ -15,8 +15,8 @@ CShader* shader = resources.get_shader("Shader.txt");//manually refcounted (incr
 2. By instantiating a CShader object (recommended only for shaders generated at runtime)
 
 ```
-    auto shader = new CShader("vertex shader filepath", "vertex shader function name", "pixel shader filepath", "pixel shader function name", char** array_of_string_macro_names = 0, char** array_of_string_macro_definitions = 0, int num_macros = 0, "geometry shader filepath", "geometry shader function name");
-    auto shader = new CShader("shader source code", "filename to put for shader internally", "vertex shader function name", "pixel shader function name", char** array_of_string_macro_names = 0, char** array_of_string_macro_definitions = 0, int num_macros = 0);
+auto shader = new CShader("vertex shader filepath", "vertex shader function name", "pixel shader filepath", "pixel shader function name", char** array_of_string_macro_names = 0, char** array_of_string_macro_definitions = 0, int num_macros = 0, "geometry shader filepath", "geometry shader function name");
+auto shader = new CShader("shader source code", "filename to put for shader internally", "vertex shader function name", "pixel shader function name", char** array_of_string_macro_names = 0, char** array_of_string_macro_definitions = 0, int num_macros = 0);
 ```
 
 But before you can load a shader, you will need to either have one or create one.
@@ -38,8 +38,8 @@ Shaders automatically recognize a few of these by name and these can be accessed
 
 Other buffers are placed inside the shader.cbuffers std::map. You can access these by their names like so:
 ```
-    CShader* shader;//pretend that it is loaded
-    CBuffer& buf = shader->cbuffers["name"];
+CShader* shader;//pretend that it is loaded
+CBuffer& buf = shader->cbuffers["name"];
 ```
 Once you have the buffers you can set the values inside of them before you draw something with them.
 
