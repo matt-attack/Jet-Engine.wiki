@@ -76,6 +76,7 @@ To actually render with the shader you must first set it as active:
     renderer->SetShader(shader);
 
 Be sure to set any constant buffers you would like to use then set the shader's input layout:
+NOTE THIS IS NOT NECESSARY IF YOU BIND A VERTEX BUFFER AND USE THE renderer's DrawPrimitive FUNCTIONS
 
     shader->BindIL(vertex_declaration);
 
@@ -88,8 +89,53 @@ renderer->DrawPrimitive(PT_TRIANGLEFAN/*desired primitive type*/, start_vertex, 
 //or for with an index buffer
 renderer->DrawIndexedPrimitive(PT_TRIANGLEFAN/*desired primitive type*/, first_vertexbuffer_index, first_indexbuffer_index, number_vertices, number_indicies);
 ```
+You can also use lower level DirectX rendering functions provided you call renderer->SetPrimitiveType and bind an IL beforehand.
 
 
 # Writing Shaders
 
 Jet shaders use HLSL version 4.0.
+
+## Renderer Reserved Constant Buffers
+
+These constant buffers are reserved in the case you are making shaders for the Renderer system. If you don't use the Renderer, feel free to use these in any form.
+
+```
+struct PointLight
+{
+	float4 position;
+	float3 color;
+};
+cbuffer Lighting
+{
+	float3 LightDirection;
+	float3 LightColor;
+	float3 AmbientDown;
+	float3 AmbientRange;
+#ifdef NUM_POINT
+	PointLight lights[NUM_POINT];
+#endif
+};
+```
+```
+cbuffer Shadow
+{
+	float4 ShadowSplits;
+	float4x4 ShadowMats[3];
+};
+```
+```
+cbuffer Matrices
+{
+	float4x4 world;
+	float4x4 view;
+	float4x4 proj;
+	float4x4 WorldViewProjection;
+};
+```
+```
+cbuffer Skinning
+{
+	float4x3 SkinMats[70];
+};
+```
