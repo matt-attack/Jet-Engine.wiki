@@ -139,3 +139,9 @@ cbuffer Skinning
 	float4x3 SkinMats[70];
 };
 ```
+```
+cbuffer WVP
+{
+	float4x4 WorldViewProjection;
+};
+```
