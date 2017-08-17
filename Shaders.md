@@ -44,6 +44,6 @@ code here
 ```
 
 
-# Creating Shaders
+# Writing Shaders
 
 Jet shaders use HLSL version 4.0.
