@@ -27,6 +27,7 @@ Once a shader is loaded it is ready to be used for rendering.
 
 ## Constant Buffers
 One feature commonly used of shaders is the ability to set per draw variables stored inside of buffers called ConstantBuffers. 
+
 Shaders automatically recognize a few of these by name and these can be accessed in the shader.buffers struct. These are used and set automatically by the Renderer system and are as follows:
 
 * Matrices
