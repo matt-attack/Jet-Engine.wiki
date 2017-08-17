@@ -96,9 +96,77 @@ You can also use lower level DirectX rendering functions provided you call rende
 
 Jet shaders use HLSL version 4.0.
 
+## Shader Basics
+
+For the purpose of this documentation it is assume that you are loading your shaders through the resource manager. There are very few reasons to do other than this than machine generated shaders.
+
+When you use the resource manager to load your shaders it takes the file you specify and loads it directly into the shader compiler.
+
+The system looks for functions defined in your shader code with specific names to use for the various shader stages. The mapping is below:
+* Vertex Shader: vs_main
+* Pixel Shader: ps_main
+* Geometry Shader: gs_main
+
+A basic shader requires a vertex and pixel shader. Below you can see an example of one set of these:
+
+### Example Shader
+
+```
+struct VS_INPUT
+{
+	float3 Position    : POSITION;
+	float2 Texture     : TEXCOORD;
+	uint4 boneWeights  : BLENDWEIGHT;
+	uint4 boneIndices  : BLENDINDICES;
+};
+
+//Vertex shader output structure
+struct VS_OUTPUT
+{
+	float4 Position      : SV_Position;//required
+	float3 RealPosition  : TEXCOORD;
+	float Bone           : TEXCOORD1;
+};
+
+VS_OUTPUT vs_main( in VS_INPUT In )
+{
+	VS_OUTPUT Out; 
+	
+	Out.Position = float4(float2(In.Texture.x*2-1, 1-In.Texture.y*2),0,1);
+	Out.RealPosition = In.Position;
+	Out.Bone = In.boneIndices.w;
+
+	return Out;
+}
+
+float4 ps_main(in VS_OUTPUT In) : SV_Target
+{
+	return float4(In.RealPosition.xyz, In.Bone);
+}
+```
+
+#### Vertex Shader
+
+The input of the vertex shader should roughly match that of the format of the input vertices. The main exception is any colors stored as a 32 bit integer become a float4 if correctly mapped in your vertex layout.
+
+The output of the vertex shader can be anything that you want/need to pass along to your pixel shader to produce the final color to display on screen. The only required output is the position element.
+
+#### Pixel Shader
+
+The input of ps_main is the same type as the output of your vertex shader. The values are largely the same but some are interpolated between the points of the triangle being rendered.
+
+The output of ps_main needs to be the format of the render target you are writing to. This will almost always be a float4 for a RGBA8 render target. Occasionally you may use single element targets such as R32.
+
+
+## ShaderBuilder Shaders
+
+Todo
+
 ## Renderer Reserved Constant Buffers
 
-These constant buffers are reserved in the case you are making shaders for the Renderer system. If you don't use the Renderer, feel free to use these in any form.
+These constant buffers are reserved in the case you are making shaders for the Renderer system. They will be autofilled out assuming they are of the forms given below. If you don't use the shader with the Renderer, feel free to use these in any form.
+
+If you want to see how these are proper utilized, take a look at ubershader.txt. If you intend to make a shader builder shader, you are best off starting from this or the terrain one than starting from scratch.
 
 ```
 struct PointLight
