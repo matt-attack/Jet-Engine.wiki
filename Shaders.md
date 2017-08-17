@@ -21,4 +21,10 @@ CShader* shader = resources.get_shader("Shader.txt");//manually refcounted (incr
 
 But before you can load a shader, you will need to either have one or create one.
 
+# Using Shaders
+
+Todo
+
 # Creating Shaders
+
+Jet shaders use HLSL version 4.0.
