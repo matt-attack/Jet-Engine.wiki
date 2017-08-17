@@ -65,6 +65,30 @@ shader->cbuffers["cData"].UploadAndSet(&cons, sizeof(cons));
 
 When you set them be sure the struct that you load the variables into matches that inside the shader.
 
+## Vertex Declarations
+
+Todo
+
+## Rendering
+
+To actually render with the shader you must first set it as active:
+
+    renderer->SetShader(shader);
+
+Be sure to set any constant buffers you would like to use then set the shader's input layout:
+
+    shader->BindIL(vertex_declaration);
+
+Bind any buffers, vertex or otherwise, then call the draw function of your choosing:
+
+```
+//for without an index buffer
+renderer->DrawPrimitive(PT_TRIANGLEFAN/*desired primitive type*/, start_vertex, number_vertices);
+
+//or for with an index buffer
+renderer->DrawIndexedPrimitive(PT_TRIANGLEFAN/*desired primitive type*/, first_vertexbuffer_index, first_indexbuffer_index, number_vertices, number_indicies);
+```
+
 
 # Writing Shaders
 
