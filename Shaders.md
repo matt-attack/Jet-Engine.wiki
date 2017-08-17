@@ -7,9 +7,9 @@ In the engine there are two different ways to load shaders:
 1. Through the resource manager
 
 ```    
-resources.get_unsafe<CShader>("Shader.txt");     
-resources.get<CShader>("Shader.txt");  
-resources.get_shader("Shader.txt");
+CShader* shader = resources.get_unsafe<CShader>("Shader.txt");//manually refcounted (incremented on get)
+ResHandle<CShader> shader = resources.get<CShader>("Shader.txt");//auto refcounted
+CShader* shader = resources.get_shader("Shader.txt");//manually refcounted (incremented on get)
 ```
 
 2. By instantiating a CShader object (recommended only for shaders generated at runtime)
