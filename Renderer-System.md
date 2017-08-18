@@ -36,7 +36,7 @@ Jet engine is based upon having one directional shadow casting light at all time
 
 ## Point Lights
 
-TODO HANDLE SetAmbient SetLightDirection and point lights
+The Renderer has a std::vector of Light objects named lights. Lights are automatically removed from the list after their lifetime expires. If the lifetime is set to zero, they will not be removed. Type is currently unused and this is only for point lights at the moment.
 
 # Renderables
 
