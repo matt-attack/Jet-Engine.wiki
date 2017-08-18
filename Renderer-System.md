@@ -23,11 +23,16 @@ Renderer has a few important lighting settings that you need to configure before
 
 ### Ambient
 
-todo
+Ambient is one of the most important lights in the scene. It stops things from becoming completely dark and lights the underside of objects in sunlight.
+
+
+It can be configured with the SetAmbient function on the renderer. The first argument is the color for the top hemisphere, and the the second is the color of the bottom hemisphere. (Assuming Y is up)
+
+    r.SetAmbient(Vec3(1,1,1), Vec3(0.5,0.5,1));
 
 ### Directional Light and Shadows
 
-todo
+Jet engine is based upon having one directional shadow casting light at all times. You can configure this using the SetSunLightColor(Vec3 color) and SetSunLightDirection(Vec3 direction) functions
 
 ## Point Lights
 
